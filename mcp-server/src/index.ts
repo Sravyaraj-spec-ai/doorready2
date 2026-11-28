@@ -67,6 +67,15 @@ app.delete("/mcp", async (req: Request, res: Response) => {
   res.status(204).end();
 });
 
+app.get("/", (_req: Request, res: Response) => {
+  res.json({
+    name: "DoorReady MCP Server",
+    status: "running",
+    message: "DoorReady MCP server is online.",
+    mcp_endpoint: "/mcp",
+  });
+});
+
 app.get("/health", (_req: Request, res: Response) => {
   res.json({ status: "ok", server: "doorready-mcp" });
 });
